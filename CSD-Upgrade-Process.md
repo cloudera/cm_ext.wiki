@@ -8,7 +8,7 @@ We classify the types of changes into: breaking and non-breaking. It is the resp
 
 When there is a breaking change to a new CSD, the developer needs to increment the generation number. Most changes to the CSD will not require a generation increment - thus being non-breaking changes. Below is a breakdown of breaking and non-breaking changes.
 
-###Non-breaking Changes
+## <a name="non-breaking" /> Non-breaking Changes
 
 Changes to the following fields/structures are non-breaking but might require some intervention from the administrator. A restart of the related services will still be required.
 

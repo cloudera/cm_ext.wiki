@@ -19,10 +19,10 @@ As a parcel simply contains a set of files, and these are deliberately placed ou
 
 # The metadata
 
-* [parcel.json](The parcel.json file)
-* [Environment Script](The Parcel Defines Script)
-* [alternatives.json](The alternatives.json file)
-* [permissions.json](The permissions.json file)
+* [The-parcel.json-file](The parcel.json file)
+* [The-parcel-defines-script](The Parcel Defines Script)
+* [The-alternatives.json-file](The alternatives.json file)
+* [The-permissions.json-file](The permissions.json file)
 * [release-notes.txt](The-Parcel-Release-Notes)
 
 # Compression

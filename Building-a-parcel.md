@@ -44,7 +44,7 @@ For a given parcel with a _name_ and a _version_, the top level directory **must
 
 ## Tar up your directory into an appropriately named parcel file
 
-Creating a parcel file from the directory is a simple exercise of running the tar command. As with directory naming, parcel filenames must follow a specific format: **[name]-[version]-[distro suffix].parcel**. The list of valid distro suffixes is available [here](Parcel distro suffixes).
+Creating a parcel file from the directory is a simple exercise of running the tar command. As with directory naming, parcel filenames must follow a specific format: **[name]-[version]-[distro suffix].parcel**. The list of valid distro suffixes is available [here](Parcel-distro-suffixes).
 
 To continue our GPLExtras example:
 
@@ -90,6 +90,6 @@ $ ./validator -f CDH-5.0.0-0.cdh5b2.p0.283-el6.parcel
 
 ## Relevant environment variables for plugin parcels
 
-As discussed in the section on the [environment script](The parcel defines script), connecting a plugin parcel to a service requires the plugin parcel's environment script to append to specific environment variables that allow the service to discover the plugin. The specific variables to use vary, depending on which server the plugin is for.
+As discussed in the section on the [environment script](The-parcel-defines-script), connecting a plugin parcel to a service requires the plugin parcel's environment script to append to specific environment variables that allow the service to discover the plugin. The specific variables to use vary, depending on which server the plugin is for.
 
-[This table](Plugin Parcel Environment Variables) lists the relevant variables for the various CDH services.
+[This table](Plugin-parcel-environment-variables) lists the relevant variables for the various CDH services.

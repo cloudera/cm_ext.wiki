@@ -18,7 +18,7 @@ This is the top level section that describes the service as a whole.
     "group" : "echoservice"
    },
   "maxInstances" : 1,
-  "icon" : "images/icon.png",
+  "icon" : "images/icon.svg",
   "compatibility" : {
     "generation" : 2,
     "cdhVersion" : {
@@ -167,17 +167,17 @@ The number of service instances this service type can have. For example, CM only
 ### icon
 The path and file name to the icon that shows up beside the service.
 
-The icon must be a 24x24 SVG image with this in the root element of the SVG:
+For CDP Data Center (CM 7.0+), The icon could be a 24x24 SVG image with this in the root element of the SVG:
 &lt;svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24"&gt; OR 
 &lt;svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"&gt;
 
-It could also a PNG image, but this image could be blurry/aliased when displayed in the title area of the service as a 28x28 image, or inside a service list as a 16x16 image.
+It could also a PNG image for backward compatibility reasons, but this image could be blurry and aliased when displayed in the title area of the service as a 28x28 image, or inside a service list as a 16x16 image.
 
 **Required?**: No, a default service icon exists in Cloudera Manager
 
 ```json
 {
- "icon" : "images/icon.png"
+ "icon" : "images/icon.svg"
 }
 ```
 

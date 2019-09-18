@@ -168,8 +168,8 @@ The number of service instances this service type can have. For example, CM only
 The path and file name to the icon that shows up beside the service.
 
 The icon must be a 24x24 SVG image with this in the root element of the SVG:
-<svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24"> OR 
-<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+&lt;svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24"&gt; OR 
+&lt;svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"&gt;
 
 It could also a PNG image, but this image could be blurry/aliased when displayed in the title area of the service as a 28x28 image, or inside a service list as a 16x16 image.
 

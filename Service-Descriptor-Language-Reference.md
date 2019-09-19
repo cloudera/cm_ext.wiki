@@ -178,13 +178,13 @@ For CDP Data Center (CM 7.0+), The icon could be a 24x24 SVG image.
 The SVG must have this in the root element:
 
 ```xml
-<svg xmlns="http://www.w3.org/2000/svg" **width="24px" height="24px"** viewBox="0 0 24 24">
+<svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24">
 ```
 
 OR 
 
 ```xml
-<svg xmlns="http://www.w3.org/2000/svg" **width="1em" height="1em"** viewBox="0 0 24 24">
+<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
 ```
 
 

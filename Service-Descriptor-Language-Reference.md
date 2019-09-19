@@ -18,7 +18,7 @@ This is the top level section that describes the service as a whole.
     "group" : "echoservice"
    },
   "maxInstances" : 1,
-  "icon" : "images/icon.svg",
+  "svgIcon" : "images/icon.svg",
   "compatibility" : {
     "generation" : 2,
     "cdhVersion" : {

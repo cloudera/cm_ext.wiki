@@ -427,10 +427,12 @@ List of external [kerberos principals](#kerberosPrincipals) used by the service.
 
 ### kerberos
 
-Whether kerberos authentication is used. A service will require kerberos authentication if any of the following is true:
+Whether kerberos authentication is used. A common practice is to reference a boolean parameter which is used to enable or disable Kerberos for this service.
+Kerberos authentication is required if *any* of the following criteria is met:
 
-* Any dependency of the service requires kerberos authentication
-* This field returns a value of "true" or "kerberos" (case-insensitive)
+* This field has a variable reference that will evaluate to "true" or "kerberos" (case-insensitive)
+* This field has a value of "true" or "kerberos" (case-insensitive)
+* Any dependency of the service requires kerberos authentication (regardless of the above)
 
 ### providesKms (_Since: Cloudera Manager 5.2.0_)
 HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then you need to include providesKms.

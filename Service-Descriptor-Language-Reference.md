@@ -171,15 +171,20 @@ For CDP Data Center (CM 7.0+), The icon could be a 24x24 SVG image with this in 
 &lt;svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24"&gt; OR 
 &lt;svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"&gt;
 
-It could also a PNG image for backward compatibility reasons, but this image could be blurry and aliased when displayed in the title area of the service as a 28x28 image, or inside a service list as a 16x16 image.
+```json
+{
+ "svgIcon": "images/icon.svg"
+}
+```
 
-**Required?**: No, a default service icon exists in Cloudera Manager
+It could also a PNG image for backward compatibility reasons, but this image could be blurry and aliased when displayed in the title area of the service as a 28x28 image, or inside a service list as a 16x16 image.
 
 ```json
 {
- "icon" : "images/icon.svg"
+ "icon" : "images/icon.png"
 }
 ```
+**Required?**: No, a default service icon exists in Cloudera Manager
 
 ### compatibility
 Describes compatibility requirements for this CSD. It is further discussed in detail [here](#compatibility).

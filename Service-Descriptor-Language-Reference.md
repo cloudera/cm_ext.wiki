@@ -168,21 +168,25 @@ The number of service instances this service type can have. For example, CM only
 The path and file name to the icon that shows up beside the service.
 **Required?**: No, a default service icon exists in Cloudera Manager
 
-For CDP Data Center (CM 7.0+), The icon could be a 24x24 SVG image with this in the root element of the SVG:
-
-```xml
-<svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24">
-```
-
-OR 
-
-&lt;svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"&gt;
-
+For CDP Data Center (CM 7.0+), The icon could be a 24x24 SVG image.
 ```json
 {
  "svgIcon": "images/icon.svg"
 }
 ```
+
+The SVG must have this in the root element:
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" **width="24px" height="24px"** viewBox="0 0 24 24">
+```
+
+OR 
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" **width="1em" height="1em"** viewBox="0 0 24 24">
+```
+
 
 It could also a PNG image for backward compatibility reasons, but this image could be blurry and aliased when displayed in the title area of the service as a 28x28 image, or inside a service list as a 16x16 image.
 

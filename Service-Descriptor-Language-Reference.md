@@ -168,7 +168,7 @@ The number of service instances this service type can have. For example, CM only
 The path and file name to the icon that shows up beside the service.
 **Required?**: No, a default service icon exists in Cloudera Manager
 
-For CDP Data Center (CM 7.0+), The icon could be a 24x24 SVG image.
+For CDP Data Center (Cloudera Manager 7.0+), The icon could be a 24x24 SVG image.
 ```json
 {
  "svgIcon": "images/icon.svg"
@@ -449,20 +449,35 @@ Kerberos authentication is required if *any* of the following criteria is met:
 * This field has a value of "true" or "kerberos" (case-insensitive)
 * Any dependency of the service requires kerberos authentication (regardless of the above)
 
-### providesKms (_Since: Cloudera Manager 5.2.0_)
-HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then you need to include providesKms.
-
+### providesConnectors (_Since: Cloudera Manager 7.0.0_)
+```json
+providesConnectors: [
+  {
+    "connectorType": "knownType"
+    // ...
+  }
+  // ...
+]
+```
 **Required?**: No
 
+providesConnectors is a list of elements, where the CSD can enable the integration for known connector types.
+
+Service connectors in Cloudera Manager are entities that allow decoupling a particular behavioral interface from the service type that provides a specific implementation for that behavior. This is useful in certain scenarios where Cloudera Manager needs to integrate with a specific kind of behavior, but the behavior can be implemented by different solutions. Using a programming language analogy, imagine an interface eg. 'Employee' and classes implementing that: 'SalesEmployee', 'EngineeringEmployee'. In Cloudera Manager a service type is analog to the concrete class, while the interface would be the service connector.
+
+The supported connector types are the following.
+
+#### KmsConnector
+HDFS Encryption needs to talk to a Key Management Server. If your CSD is implementing a Hadoop Key Management Server interface, then add the following to declare this connector.
+
 ```json
-{
-  "providesKms" : {
+  {
+    "connectorType" : "KmsConnector",
     "roleName" : "MY_KMS_ROLE",
     "insecureUrl" : "http://${host}:${kms_port}/kms",
     "secureUrl" : "https://${host}:${kms_ssl_port}/kms",
     "loadBalancerUrl" : "${kms_load_balancer}"
   }
-}
 ```
 
 | Key           | Description     | Required? |
@@ -477,6 +492,23 @@ In addition, if roleName is provided and the matching role defines a configGener
 Note that SSL enablement is determined by [sslServer](#sslServer) for the relevant role.
 
 The KEYTRUSTEE CSD serves as a complete example of how to create a custom KMS that HDFS can use for encryption.
+
+### providesKms (_Since: Cloudera Manager 5.2.0_)
+
+**Deprecated since 7.0.0** in favor or providesConnectors. Still allowed for backward compatibility.
+
+```json
+{
+  "providesKms" : {
+    "roleName" : "MY_KMS_ROLE",
+    "insecureUrl" : "http://${host}:${kms_port}/kms",
+    "secureUrl" : "https://${host}:${kms_ssl_port}/kms",
+    "loadBalancerUrl" : "${kms_load_balancer}"
+  }
+}
+```
+
+For more details see the new equivalent KmsConnector under providesConnectors.
 
 ### rollingRestart (_Since: Cloudera Manager 5.5.0_)
 

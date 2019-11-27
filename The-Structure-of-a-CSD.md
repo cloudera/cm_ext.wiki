@@ -32,7 +32,7 @@ The `service.mdl` file is an optional part of a CSD, but it must be located in t
 
 ### scripts
 
-This directory contains all the executable scripts that are used to control the underlying service. These scripts are referenced by the `service.sdl` file through [script runners](Service-Descriptor-Language-Reference#-script-runner). Scripts can be written in any language that can be executed on the cluster. Bash is often used since it is ubiquitous on Linux distributions. The entire contents of this directory are sent down to the agent's process directory.
+This directory contains all the executable scripts that are used to control the underlying service. These scripts are referenced by the `service.sdl` file through [script runners](Service-Descriptor-Language-Reference#-script-runner). Scripts can be written in any language that can be executed on the cluster. Bash is often used since it is ubiquitous on Linux distributions. All files in this directory are sent to the CM agent along with all generated configuration files, and written to the agent's process directory.
 
 See [[Control Scripts]] for more details.
 
@@ -44,5 +44,4 @@ A CSD can optionally have an `aux` directory. Auxiliary files can exist in this 
 
 The name of the CSD jar must conform to the following format: `<name>-<csd-version>-<extra>.jar`. For example, a release build of version 1.0 of the Spark CSD is: `SPARK-1.0.jar`. The `<extra>` section of the file name is reserved for snapshot builds of the CSD when building with maven. So for example, a snapshot build of the Spark CSD would be: `SPARK-1.0-SNAPSHOT.jar`. The `<extra>` is ignored by Cloudera Manager. 
 
-**Note:** when we say version here we mean the CSD version, NOT the underlying service version. For example, version 1.0 of the Spark CSD, `SPARK-1.0.jar` might control Spark 0.9.
- 
+**Note:** csd-version used here is NOT directly related to the underlying software version. For example `SPARK-1.0.jar`, the Spark CSD version 1.0,  might control a Spark 0.9 software.

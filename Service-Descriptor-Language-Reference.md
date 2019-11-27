@@ -1279,6 +1279,7 @@ Typically, you can add `CSD_JAVA_OPTS` to an existing variable that defines JVM 
 
 The gateway structure is used to describe the client configuration of the service. Client configuration can be deployed from the service "Action" menu. Once the "Deploy Client Configuration" command is run, the following steps occur:
 
+1. 
 1. Cloudera Manager sends the configuration files specified in the [gateway config writer](#gatewayConfigWriter) to each gateway role host.
 1. If a `scriptRunner` exists, it is executed. This gives the CSD a hook to modify the client configuration before it is deployed.
 1. The agent expects client configurations to exist in a subdirectory of the process directory with the same name as the alternatives name.  For example: `/var/run/cloudera-scm-agent/process/111-deploy-client-config/echo-conf`.
@@ -1295,6 +1296,9 @@ The gateway structure is used to describe the client configuration of the servic
   "scriptRunner" : {
     "program" : "scripts/cc.sh",
     "args" : ["deploy"]
+  },
+  "sslClient" : {
+   "..."
   },
   "parameters" : "...",
   "configWriter" : "...",
@@ -1339,6 +1343,11 @@ A script to run under the agent's process directory alongside the files generate
 ```
 The `startRunner` structure is of type [Script Runner](#script-runner).
 
+### sslClient (_Since Cloudera Manager 7.0.0_)
+
+**Required?**: No
+
+This has the same functionality as the sslClient section in a role.
 
 ### <a name="gatewayConfigWriter" /> configWriter
 

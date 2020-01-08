@@ -414,7 +414,7 @@ A list of service commands. A command needs to execute on a host. Since a servic
 | description      | The help string for the command.    |   yes  |
 | roleCommand      | The role command the service command will execute.   |   yes  |
 | roleName      | The role type the role command lives on.    |   yes  |
-| runMode      | Enum of "all" or "single". See [runMode](#commandRunMode).   |   yes  |
+| runMode      | Enum of "all", "single", or "target". See [runMode](#commandRunMode).   |   yes  |
 
 #### <a name="commandRunMode" /> runMode
 
@@ -425,6 +425,9 @@ A list of service commands. A command needs to execute on a host. Since a servic
 
 * The service command will pick a single random role that is in the required role state (specified in the role command description) to run the role command. The service command will wait until the role has completed the command. This type of command is often needed if the command should only be run once, for example an "Initialization" type of command.
 
+**target** (_Since: Cloudera Manager 7.1.0_)
+
+* The service command will run on all targeted roles in the service with the required role state (specified in the role command description). Roles may be targeted by selecting them through the CM UI. The service command will wait until all targeted roles have completed the command.
 
 ### parameters
 A list of parameters used to configure the service. See [Parameters](#-parameters).

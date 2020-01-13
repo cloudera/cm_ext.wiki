@@ -1480,7 +1480,11 @@ There are three types of `configWriters`: generators, peerConfigGenerators, auxC
 
 ### Generators
 
-A generator allows the CSD author to write out all or a subset of the parameters in a file automatically. The advantage is that when a new parameter is added to the service descriptor, it will automatically be written out in the format specified. The disadvantage is that there is a limited number of supported formats: hadoop_xml, java properties, and gflags. Generated configuration might also be useful for passing a large number of parameters to the command scripts. In addition, every generator will have a safety valve that shows up in the CM configuration UI.
+A generator allows the CSD author to write out all or a subset of the parameters in a file automatically.
+The advantage is that when a new parameter is added to the service descriptor, it will automatically be written out in the format specified.
+The disadvantage is that there is a limited number of supported formats: hadoop_xml, java properties, gflags, and jinja.
+Generated configuration might also be useful for passing a large number of parameters to the command scripts.
+In addition, every generator will have a safety valve that shows up in the CM configuration UI.
 
 ```json
 {
@@ -1506,7 +1510,8 @@ A generator allows the CSD author to write out all or a subset of the parameters
 | ------------- |-----------------| ----------|
 | filename   | The configuration filename. | yes |
 | refreshable | Whether this file can be "refreshed", which means it can be replaced without stopping the role. No control script is run during this refresh. In order for this to be useful, the underlying role must be able to re-read the file automatically. Defaults to false. | no |
-| configFormat | The format of the configuration file. Enum of "hadoop_xml", "properties", or "gflags". See [configFormat](#configWriterFormat). | yes |
+| configFormat | The format of the configuration file. Enum of "hadoop_xml", "properties", "gflags", or "jinja". See [configFormat](#configWriterFormat). | yes |
+| template | The jinja template file, which must be placed within `aux` directory. Just for "jinja" configFormat. | yes (when configFormat is "jinja") |
 | includedParams | A list of all the parameters, by name, to include in the configuration file. By default all parameters are included. | no |
 | excludedParams | A list of all the parameters, by name, to exclude. This list takes precedence over the include list. By default no parameters are excluded. | no |
 | additionalConfigs | List of [ConfigEntry](#configEntry) to add near the end of the file. Only works with log4j files. These additional configs will go after all regular parameters, but before any Advanced Configuration Snippets. | no |
@@ -1546,6 +1551,33 @@ hadoop.security.authentication=simple
 --num_roles=3
 --service_name=my_service
 ```
+
+**jinja**
+
+The result can be anything, based on the jinja2 template. `globals` (map/dict) variable contains the config parameters,
+for example the value of a parameter, where the "configName" is `config.key` can be referenced as `globals['config.key']`.
+
+The following template would generate key value pairs in properties format.
+
+`aux/teplates/properties.j2` template content:
+```jinja2
+{% for key, value in globals | dictsort() -%}
+{{ key }} = {{ value }}
+{% endfor -%}
+```
+The generator config for it:
+```json
+{
+  "generators" : [
+    {
+      "filename" : "all.properties",
+      "configFormat" : "jinja",
+      "template" : "aux/templates/properties.j2"
+    }
+  ]
+}
+```
+Note: nested interpretation is disabled, so for example variables containing jinja expressions won't be interpreted again, will be displayed as is.
 
 ### Peer Configuration Generators
 

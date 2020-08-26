@@ -81,7 +81,8 @@ This is the top level section that describes the service as a whole.
       "description" : "Service Cmd1 Help",
       "roleName" : "ECHO_WEBSERVER",
       "roleCommand" : "role_cmd1",
-      "runMode" : "all"
+      "runMode" : "all",
+      "internal" : "true"
     }
   ],
   "parameters" : "..."
@@ -401,7 +402,8 @@ A list of service commands. A command needs to execute on a host. Since a servic
    "description" : "Service Cmd1 Help",
    "roleCommand" : "role_cmd1",
    "roleName" : "ECHO_WEBSERVER",
-   "runMode" : "all"
+   "runMode" : "all",
+   "internal" : "true"
   }
  ]
 }
@@ -415,6 +417,7 @@ A list of service commands. A command needs to execute on a host. Since a servic
 | roleCommand      | The role command the service command will execute.   |   yes  |
 | roleName      | The role type the role command lives on.    |   yes  |
 | runMode      | Enum of "all", "single", or "target". See [runMode](#commandRunMode).   |   yes  |
+| internal      | This indicates whether or not the command should be hidden in the UI. It can be set to true to indicate if a command is internal. When not defined, the default value is false.   |   no  |
 
 #### <a name="commandRunMode" /> runMode
 
@@ -601,7 +604,8 @@ A service can have list of role types. These role of a specific role type is ass
        "commandRunner" : {
          "program" : "scripts/control.sh",
          "args" : ["cmd1"]
-       }
+       },
+       "internal" : "true"
       }
      ],
      "configWriter" : "....",
@@ -972,7 +976,8 @@ A list of commands that can be run on the role. A command has a few pieces of me
       "commandRunner" : {
         "program" : "scripts/control.sh",
         "args" : ["cmd1"]
-      }
+      },
+      "internal" : "true"
     }
  ]
 }
@@ -986,6 +991,7 @@ A list of commands that can be run on the role. A command has a few pieces of me
 | expectedExitCodes   | The exit codes from the command that are expected. If an exit code doesn't is found that is not in this list, the command will be flagged as failed.  |  yes  |
 | requiredRoleState   | The state the role needs to be in for the command to be available. Enum of "stopped" and "running". |  no  |
 | commandRunner | The script to execute for this command. The structure is of type [Script Runner](#script-runner). | yes |
+| internal   | This indicates whether or not the command should be hidden in the UI. It can be set to true to indicate if a command is internal. When not defined, the default value is false.  |  no  |
 
 
 ### configWriter

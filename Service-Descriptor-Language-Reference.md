@@ -417,7 +417,7 @@ A list of service commands. A command needs to execute on a host. Since a servic
 | roleCommand      | The role command the service command will execute.   |   yes  |
 | roleName      | The role type the role command lives on.    |   yes  |
 | runMode      | Enum of "all", "single", or "target". See [runMode](#commandRunMode).   |   yes  |
-| internal      | This indicates whether or not the command should be hidden in the UI. It can be set to true to indicate if a command is internal. When not defined, the default value is false.   |   no  |
+| internal      | Whether the command should be marked as internal and hidden in the CM UI. Defaults to false.   |   no  |
 
 #### <a name="commandRunMode" /> runMode
 
@@ -991,7 +991,7 @@ A list of commands that can be run on the role. A command has a few pieces of me
 | expectedExitCodes   | The exit codes from the command that are expected. If an exit code doesn't is found that is not in this list, the command will be flagged as failed.  |  yes  |
 | requiredRoleState   | The state the role needs to be in for the command to be available. Enum of "stopped" and "running". |  no  |
 | commandRunner | The script to execute for this command. The structure is of type [Script Runner](#script-runner). | yes |
-| internal   | This indicates whether or not the command should be hidden in the UI. It can be set to true to indicate if a command is internal. When not defined, the default value is false.  |  no  |
+| internal   | Whether the command should be marked as internal and hidden in the CM UI. Defaults to false.  |  no  |
 
 
 ### configWriter

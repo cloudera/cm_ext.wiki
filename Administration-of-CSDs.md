@@ -13,7 +13,7 @@ Cloudera Manager does not fully support dynamic installation of CSDs. Because of
 1. Restart Cloudera Manager
 1. Restart all Management Services.
 
-**Note:** Although there is a [developer shortcut](CSD-Developer-Tricks-and-Tools#partial-installation-development-mode-only) to installing/uninstalling CSDs, this is the only way that Cloudera recommends our customers administer CSDs. Documentation can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_addon_services.html).
+**Note:** Although there is a [developer shortcut](CSD-Developer-Tricks-and-Tools#partial-installation-development-mode-only) to installing/uninstalling CSDs, this is the only way that Cloudera recommends our customers administer CSDs. Documentation can be found [here](https://docs.cloudera.com/cdp-private-cloud-base/latest/managing-clusters/topics/cm-add-on-services.html).
 
 ## Missing CSDs
 

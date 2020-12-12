@@ -2,7 +2,7 @@
 
 Cloudera Manager is a powerful tool for managing CDH services and the clusters they run on. Through the use of Cloudera Manager extensibility mechanisms, it is possible to use Cloudera Manager to manage non-Cloudera provided services alongside CDH services, and deploy plugins and extensions for any such managed services.
 
-Before reading about Cloudera Manager extensibility, or developing your own extensions, you should be familiar with the [basic operating principles of Cloudera Manager](http://blog.cloudera.com/blog/2013/07/how-does-cloudera-manager-work/).
+Before reading about Cloudera Manager extensibility, or developing your own extensions, you should be familiar with the [basic operating principles of Cloudera Manager](https://blog.cloudera.com/how-does-cloudera-manager-work/).
 
 # What is extensible about Cloudera Manager?
 

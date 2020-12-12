@@ -1,10 +1,10 @@
-Cloudera Manager provides several different means of managing a cluster's resources. These methods are described in more detail in the [[resource management documentation|http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_managing_resources.html]].
+Cloudera Manager provides several different means of managing a cluster's resources. These methods are described in more detail in the [[resource management documentation|https://docs.cloudera.com/cdp-private-cloud-base/latest/managing-clusters/topics/cm-resource-management.html]].
 
 CSDs can participate in static service pools. The rest of this page describes how to add support for static service pools to a CSD.
 
 ## Control groups
 
-The foundation of static service pools is based on Linux control groups (cgroups). Cgroups make it easy to partition a system's resources amongst different processes, ensuring that each receives a certain guaranteed proportion. The CM static service pool configuration page exposes all of this information in one central place. Moreover, the page exposes a wizard that will automatically configure cgroups cluster-wide based on per-service resource percentages provided by the user. More details can be found [[here|http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_cgroups.html]]. 
+The foundation of static service pools is based on Linux control groups (cgroups). Cgroups make it easy to partition a system's resources amongst different processes, ensuring that each receives a certain guaranteed proportion. The CM static service pool configuration page exposes all of this information in one central place. Moreover, the page exposes a wizard that will automatically configure cgroups cluster-wide based on per-service resource percentages provided by the user. More details can be found [[here|https://docs.cloudera.com/cdp-private-cloud-base/latest/managing-clusters/topics/cm-linux-cgroups.html]]. 
 
 A sample descriptor is shown below:
 

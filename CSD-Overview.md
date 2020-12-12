@@ -2,7 +2,7 @@
 
 Cloudera Manager (CM) 4.5 introduced parcels - a mechanism to distribute software to a managed cluster. Parcels go only as far as to distribute software across the cluster - they do not allow the management of processes. In Cloudera Manager 5 we have introduced the ability to add your own managed service through the use of Custom Service Descriptors (CSDs). A third party service making use of CSDs can leverage features of Cloudera Manager such as monitoring, resource management, configuration, distribution, life-cycle management, etc. This service will show up in Cloudera Manager just like any other service e.g. HDFS, HBase. 
 
-**Note:** This documentation assumes you have read and are familiar with [basic operating principles of Cloudera Manager](http://blog.cloudera.com/blog/2013/07/how-does-cloudera-manager-work/).
+**Note:** This documentation assumes you have read and are familiar with [basic operating principles of Cloudera Manager](https://blog.cloudera.com/how-does-cloudera-manager-work/).
 
 ## Guiding Principles
 

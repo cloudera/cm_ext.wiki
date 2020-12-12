@@ -1197,7 +1197,7 @@ Describes if and how cgroup parameters belonging to roles of this type should be
 
 For example, the Datanode is the only role within HDFS with automatic configuration for cgroups, because it's the only resource-consuming, multi-instance role.
 
-More information about Linux cgroups, how they're used to implement static service pools, and how Cloudera Manager configures them can be found [here](http://cloudera.com/content/cloudera-content/cloudera-docs/CM5/latest/Cloudera-Manager-Managing-Clusters/cm5mc_addon_services.html).
+More information about Linux cgroups, how they're used to implement static service pools, and how Cloudera Manager configures them can be found [here](https://docs.cloudera.com/cdp-private-cloud-base/latest/managing-clusters/topics/cm-linux-cgroups.html).
 
 **Required?**: No
 

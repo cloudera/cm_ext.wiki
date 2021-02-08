@@ -813,6 +813,93 @@ Starting Cloudera Manager 5.13.0, all the placement rules for a role should be o
 * _Placement Rules (alwaysWith and neverWith) new in Cloudera Manager 5.5.0_
 * _Placement Rule (alwaysWithAny) new in Cloudera Manager 5.13.0_
 
+### healthTests
+
+Both services and roles can have health tests defined. Health tests periodically act on metrics,
+as defined in MDL, that have been collected, and raise health alerts when the criteria defined
+by the test is satisfied. Note that health tests depend on the presence of the metrics,
+and not responsible for the collection of it.
+Each health test is typed and depending on the type there might be more required fields to be set
+If a health test is defined at service level, it acts on metric values belonging to the service. 
+Similarly, if defined at role level, it acts on metric values for the role.
+
+**healthTests list**
+
+The healthTests section contains a list of health tests.
+```json
+
+"healthTests" : []
+```
+A single health test example:
+```json
+{
+  "type" : "metric",
+  "name" : "PENDING_JOBS",
+  "label" : "Pending Jobs",
+  "description" : "Some Useful Description",
+  "metric" : "pending_jobs",
+  "timeWindowSec" : 60,
+  "comparisonOperator" : "gt",
+  "aggregationFunction" : "avg",
+  "greenMessage" : "There have been a reasonable number of jobs pending : ${metric.value}",
+  "yellowThreshold" : 10,
+  "yellowMessage" : "There have been ${metric.value} jobs pending.",
+  "redThreshold" : 20,
+  "redMessage" : "There have been ${metric.value} jobs pending. Bad!"
+}
+```
+
+**A health test**
+
+***Common fields***
+
+| Key| Description| Required?|
+|---|-------------|----------|
+|name| The unique identifier for the health test within this CSD. This name may be persisted as a reference so changing it equates to changing health test identity. The convention is to only use upper case letter separated by underscores.|	yes|
+|label| The short user-friendly name.| yes|
+|description| The description for the health test itself.| yes|
+|advice| Optional structure that provides detailed advice on how to deal with health issue. Highly recommended.| no|
+|type| The type of the health test. Currently only "metric" type is supported, there is an experimental "status" type which is not covered here.| yes|
+
+***Advice***
+
+| Key| Description| Required?|
+|---|-------------|----------|
+|message| Descriptive message on how to address health problem raised by this test.| yes|
+|parameters| Relevant parameters for addressing health alert or tuning this test.| no|
+|commands| Relevant commands that may help with addressing alerts by this test.| no|
+
+**Metric health test fields**
+
+Currently "metric" is the only supported health test type. For this type of health test, 
+the criteria is essentially a numerical evaluation. The criteria is met when **actual value** 
+compared to **threshold** evaluates to true. Expanding further, the evaluation is 
+comparisonOperation(aggregationFunction(metric values within **timeWindowSec**), **threshold**).
+
+| Key| Description| Required?|
+|---|-------------|----------|
+|metric| The metric this test acts on. Must be either gauge or counter metric.| yes|
+|divisorMetric| Optional metric serving as denominator while the main metric is numerator.|no|
+|timeWindowSec| Time window in seconds to look back.| yes|
+|comparisonOperator| How to compare actual value against the threshold. See [comparison operators](**Comparison Operators**)| yes|
+|aggregationFunction| How to aggregate all values within the time window into one value:  avg, sum, max, min, last| yes|
+|redThreshold| Threshold to trigger bad health.| no|
+|redMessage| Message for bad health. The metric value can be referenced in the message using the ${metric.value} expression.| no|
+|yellowThreshold| Threshold to trigger concerning health.| no|
+|yellowMessage| Message for concerning health. The metric value can be referenced in the message using the ${metric.value} expression.| no|
+|greenMessage| Message when the health is good, i.e. neither red nor yellow threshold met. The metric value can be referenced in the message using the ${metric.value} expression.| yes|
+
+**Comparison Operators**
+
+| Name| Meaning|
+|-----|--------|
+| lt| <|
+| lte| <=|
+| gt| \> |
+| gte| >=|
+| eq| ==|
+| neq| !=|
+
 ### healthAggregation
 
 Health Aggregation allows reporting health of the service based on the health of one or more role(s). A role can define one of the following health aggregation types, depending on the [topology](#topology) of the role, but not both of them.

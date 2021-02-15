@@ -555,7 +555,7 @@ A list of metrics that will be registered for the service, role or entity type.
 | context | An opaque context for the metric. This context will be available for the metric in the metric schema.| no |
 
 The context field describes how the metric is extracted from the roles metric page. 
-See [Service Descriptor Language Reference: metricsSource](Service-Descriptor-Language-Reference.md#metricsSource)
+See [Service Descriptor Language Reference: metricsSource](Service-Descriptor-Language-Reference#metricsSource)
 
 '::' is used as a separator in the context fields.
 

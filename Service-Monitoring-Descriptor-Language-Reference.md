@@ -553,3 +553,79 @@ A list of metrics that will be registered for the service, role or entity type.
 | type | Type of the the metric. Valid values are "gauge", "counter", or "status". Counter-based metrics are treated specially within Cloudera Manager. They are in general converted to and exposed as rates. Status metrics are non-numeric, and can be one of the following OK/WARNING/FAILURE/UNKNOWN. They are useful for modeling canary type of health tests. | yes |
 | weightingMetricName | The name of the "weighting metric", if any, associated with this metric. A "weighting metric" is one metric in a metric pair used to track both the count of something as well as an average of values associated with those counted somethings. For example, one metric might count the number of file upload operations processed while a second metric counts the average time taken by those operations. In this case, the average time would have the operation counter as the weighting metric. The weighting metric is used by Cloudera Manager when aggregating a metric over time or across metric. | no |
 | context | An opaque context for the metric. This context will be available for the metric in the metric schema.| no |
+
+The context field describes how the metric is extracted from the roles metric page. 
+See [Service Descriptor Language Reference: metricsSource](Service-Descriptor-Language-Reference.md#metricsSource)
+
+'::' is used as a separator in the context fields.
+
+SIMPLE format:
+The context is a list of section names which lead to the desired metric.
+```json
+{
+"context": "data::system::memory::heapUsed",
+"counter": false,
+"description": "JVM heap used memory.",
+"label": "JVM Heap Used Memory",
+"name": "atlas_server_memory_heap_used",
+"numeratorUnit": "bytes"
+},
+```
+JMX format:
+The context starts with a regex which identifies the bean containing the requested metric. 
+It is followed by a list of section names which lead to the desired metric.
+The regex is between REGEX$$ and the '::' divider. 
+Text values (e.g.: status) can be converted to numeric values using the ENUM$$ expression in the last part.
+The enum expression is separated by commas and contains name=value pairs. 
+There is a special name DEFAULT$$ for a default value, it is optional. 
+The values can be integers or floating points.
+
+An example input:
+```json
+{
+  "beans" : [ {
+      "name" : "testMetricOne",
+      "value" : 123
+    }, 
+    {
+      "name" : "Catalina:type=RequestProcessor,worker=http-1600",
+      "value" : 456
+    }, 
+    {
+      "name" : "id1=123,id2=456",
+      "value" : 789
+    },
+    {
+      "name": "java.lang:type=Memory",
+      "HeapMemoryUsage": {
+        "committed": 410517504,
+        "init": 428077632,
+        "max": 954728448,
+        "used": 125101192
+      }
+    },
+    {
+      "name": "EchoServer",
+      "Status": {
+        "Health": "GOOD",
+        "HAStatus": "Active"
+      }
+    }
+  ]
+}
+```
+Examples for the context field:
+```json
+"""{
+      "context" : "REGEX$$testMetricOne::value"
+...
+      "context" : "REGEX$$Catalina:type=RequestProcessor,worker=::value"
+...
+      "context" : "REGEX$$id1=[0-9]+,id2=[0-9]+::value"
+...
+      "context" : "REGEX$$java.lang:type=Memory::HeapMemoryUsage::used"
+...
+      "context" : "REGEX$$EchoServer::Status::Health::ENUM$$,GOOD=10,WARN=5.5,BAD=2.2,CRITICAL=0.0"
+...
+      "context" : "REGEX$$EchoServer::Status::HAStatus::ENUM$$,Active=100,Standby=0,DEFAULT$$=-1"
+```

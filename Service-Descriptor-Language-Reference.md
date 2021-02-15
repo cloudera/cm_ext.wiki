@@ -813,7 +813,39 @@ Starting Cloudera Manager 5.13.0, all the placement rules for a role should be o
 * _Placement Rules (alwaysWith and neverWith) new in Cloudera Manager 5.5.0_
 * _Placement Rule (alwaysWithAny) new in Cloudera Manager 5.13.0_
 
+### metricsSource
+
+**Required?**: No
+The metric source section describes the metric format and the URLs of a role.
+
+```json
+
+  "metricsSource": {
+    "metricsFormat": "SIMPLE",
+    "httpSource": {
+      "httpUrl": "http://${host}:${echo_server_http_port}/api/echo/admin/metrics",
+      "httpsUrl": "https://${host}:${echo_server_https_port}/api/echo/admin/metrics",
+      "sslEnabled": "${ssl_enabled}"
+    }
+  },
+```
+| Key| Description| Required?|
+|---|-------------|----------|
+|metricsFormat| Can be SIMPLE or JMX. |	yes|
+|httpUrl| URL using http. This can have standard [substitutions](#substitutions).| no|
+|httpsUrl| URL using https. This can have standard [substitutions](#substitutions).| no|
+|sslEnabled| Indicates if SSL is enabled. Can be true or false. This can have standard [substitutions](#substitutions).| no|
+
+The SIMPLE format supports fetching metrics from a nested set of dictionaries as described in the context field of the metric.
+The JMX format supports fetching metrics from Hadoop json serialized jmx
+beans end-points. It iterates over the list of beans and try to match the
+regular expression with the bean name. If a match is found then it tries to
+extract the metrics from the bean.
+
+
 ### healthTests
+
+**Required?**: No
 
 Both services and roles can have health tests defined. Health tests periodically act on metrics,
 as defined in MDL, that have been collected, and raise health alerts when the criteria defined
@@ -901,6 +933,8 @@ comparisonOperation(aggregationFunction(metric values within **timeWindowSec**),
 | neq| !=|
 
 ### healthAggregation
+
+**Required?**: No
 
 Health Aggregation allows reporting health of the service based on the health of one or more role(s). A role can define one of the following health aggregation types, depending on the [topology](#topology) of the role, but not both of them.
 

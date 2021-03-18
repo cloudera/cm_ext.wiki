@@ -575,7 +575,7 @@ JMX format:
 The context starts with a regex which identifies the bean containing the requested metric. 
 It is followed by a list of section names which lead to the desired metric.
 The regex is between REGEX$$ and the '::' divider. 
-Text values (e.g.: status) can be converted to numeric values using the ENUM$$ expression in the last part.
+Since release 7.1.6 text values (e.g.: status) can be converted to numeric values using the ENUM$$ expression in the last part.
 The enum expression is separated by commas and contains name=value pairs. 
 There is a special name DEFAULT$$ for a default value, it is optional. 
 The values can be integers or floating points.

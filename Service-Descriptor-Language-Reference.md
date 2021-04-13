@@ -877,7 +877,8 @@ A single health test example:
   "yellowThreshold" : 10,
   "yellowMessage" : "There have been ${metric.value} jobs pending.",
   "redThreshold" : 20,
-  "redMessage" : "There have been ${metric.value} jobs pending. Bad!"
+  "redMessage" : "There have been ${metric.value} jobs pending. Bad!",
+  "missingDataColor" : "yellow"
 }
 ```
 
@@ -920,6 +921,7 @@ comparisonOperation(aggregationFunction(metric values within **timeWindowSec**),
 |yellowThreshold| Threshold to trigger concerning health.| no|
 |yellowMessage| Message for concerning health. The metric value can be referenced in the message using the ${metric.value} expression.| no|
 |greenMessage| Message when the health is good, i.e. neither red nor yellow threshold met. The metric value can be referenced in the message using the ${metric.value} expression.| yes|
+|missingDataColor| Determines how missing data is handled, it enables the health test to give a warning or error in such case. Valid values: not_avail, green, yellow, red. When missingDataColor is not used is equivalent to missingDataColor=not_avail| no|
 
 **Comparison Operators**
 

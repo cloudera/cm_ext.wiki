@@ -9,7 +9,7 @@ Below is a description of each section of the MDL in more detail. There are some
 ## Service
 
 This is the top level section that describes the service as a whole.
-
+For **metricDefinitions** use the "roles" section for pure CSD projects.
 ### Example
 ```json
 {
@@ -253,6 +253,7 @@ Describes compatibility requirements for this CSD. This must match the compatibi
 ## metric definitions
 
 A list of metrics for the service. See [Metrics](#metricsSection).
+For metricDefinitions use the "roles" section for pure CSD projects.
 
 **Required?**: No
 

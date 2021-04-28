@@ -837,7 +837,7 @@ The metric source section describes the metric format and the URLs of a role.
 |httpUrl| URL using http. This can have standard [substitutions](#substitutions).| no|
 |httpsUrl| URL using https. This can have standard [substitutions](#substitutions).| no|
 |sslEnabled| Indicates if SSL is enabled. Can be true or false. This can have standard [substitutions](#substitutions).| no|
-|kerberosEnabled| Indicates if Kerberos authentication is required. Parameter [substitutions](#substitutions) are available.| no|
+|kerberosEnabled| Indicates if Kerberos authentication is required. Parameter [substitutions](#substitutions) are available. See [`kerberos`](#kerberos) for values.| no|
 |kerberosPrincipal| Kerberos principal primary to use. Parameter and principal [substitutions](#substitutions) are available.| no|
 
 The SIMPLE format supports fetching metrics from a nested set of dictionaries as described in the context field of the metric.

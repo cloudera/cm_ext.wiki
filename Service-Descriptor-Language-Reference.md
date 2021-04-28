@@ -825,7 +825,9 @@ The metric source section describes the metric format and the URLs of a role.
     "httpSource": {
       "httpUrl": "http://${host}:${echo_server_http_port}/api/echo/admin/metrics",
       "httpsUrl": "https://${host}:${echo_server_https_port}/api/echo/admin/metrics",
-      "sslEnabled": "${ssl_enabled}"
+      "sslEnabled": "${ssl_enabled}",
+      "kerberosEnabled": "${kerberos_enabled}",
+      "kerberosPrincipal": "${principal}"
     }
   },
 ```
@@ -835,6 +837,8 @@ The metric source section describes the metric format and the URLs of a role.
 |httpUrl| URL using http. This can have standard [substitutions](#substitutions).| no|
 |httpsUrl| URL using https. This can have standard [substitutions](#substitutions).| no|
 |sslEnabled| Indicates if SSL is enabled. Can be true or false. This can have standard [substitutions](#substitutions).| no|
+|kerberosEnabled| Indicates if Kerberos authentication is required. Parameter [substitutions](#substitutions) are available.| no|
+|kerberosPrincipal| Kerberos principal primary to use. Parameter and principal [substitutions](#substitutions) are available.| no|
 
 The SIMPLE format supports fetching metrics from a nested set of dictionaries as described in the context field of the metric.
 The JMX format supports fetching metrics from Hadoop json serialized jmx
@@ -842,6 +846,9 @@ beans end-points. It iterates over the list of beans and try to match the
 regular expression with the bean name. If a match is found then it tries to
 extract the metrics from the bean.
 
+Kerberos settings are available since Cloudera Manager 7.4.2. If not provided, defaults are backwards-compatible: `kerberosEnabled` is false, and `kerberosPrincipal` is a built-in default, currently "HTTP". This default is always available for metrics collection if present in the keytab, regardless of `kerberosEnabled`.
+
+A suggested (but not required) approach to setting Kerberos options is to reference the same parameter in `kerberosEnabled` and [`kerberos`](#kerberos), and set `kerberosPrincipal` to `"${principal}"`, as in the example above.
 
 ### healthTests
 

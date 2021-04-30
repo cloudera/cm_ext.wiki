@@ -846,7 +846,7 @@ beans end-points. It iterates over the list of beans and try to match the
 regular expression with the bean name. If a match is found then it tries to
 extract the metrics from the bean.
 
-Kerberos settings are available since Cloudera Manager 7.4.2. If not provided, defaults are backwards-compatible: `kerberosEnabled` is false, and `kerberosPrincipal` is a built-in default, currently "HTTP". This default is always available for metrics collection if present in the keytab, regardless of `kerberosEnabled`.
+Kerberos settings are available since Cloudera Manager 7.4.3. If not provided, defaults are backwards-compatible: `kerberosEnabled` is false, and `kerberosPrincipal` is a built-in default, currently "HTTP". This default is always available for metrics collection if present in the keytab, regardless of `kerberosEnabled`.
 
 A suggested (but not required) approach to setting Kerberos options is to reference the same parameter in `kerberosEnabled` and [`kerberos`](#kerberos), and set `kerberosPrincipal` to `"${principal}"`, as in the example above.
 

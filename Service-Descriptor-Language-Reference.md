@@ -850,6 +850,19 @@ Kerberos settings are available since Cloudera Manager 7.4.3. If not provided, d
 
 A suggested (but not required) approach to setting Kerberos options is to reference the same parameter in `kerberosEnabled` and [`kerberos`](#kerberos), and set `kerberosPrincipal` to `"${principal}"`, as in the example above.
 
+### serviceMonitorClient
+
+**Required?**: No
+
+This a role level parameter. It indicates that the role needs the Service Monitor host and port information
+in order to send in metric data directly. This can be used for metrics which cannot be obtained the supported 
+way or for canary implementations.
+
+```json
+"serviceMonitorClient" : "true",
+```
+
+
 ### healthTests
 
 **Required?**: No

@@ -69,6 +69,7 @@ public class ParcelFileRunner implements ValidationRunner {
       "el5",
       "el6",
       "el7",
+      "el8",
       "sles11",
       "sles12",
       "lucid",
@@ -76,6 +77,7 @@ public class ParcelFileRunner implements ValidationRunner {
       "trusty",
       "xenial",
       "bionic",
+      "focal",
       "squeeze",
       "wheezy",
       "jessie");

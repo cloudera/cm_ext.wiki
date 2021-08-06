@@ -47,6 +47,7 @@ public class EntityMetricHealthTestDescriptor implements HealthTestDescriptor {
   private Double redThreshold;
   private String redMessage;
   private HealthTestAdviceDescriptor advice;
+  private CsdHealthColor missingDataColor;
 
   public EntityMetricHealthTestDescriptor() {
   }
@@ -266,5 +267,18 @@ public class EntityMetricHealthTestDescriptor implements HealthTestDescriptor {
 
   public void setAdvice(HealthTestAdviceDescriptor advice) {
     this.advice = advice;
+  }
+
+  /**
+   * This field determines how missing data is handled. For health tests it makes a lot
+   * of sense to give warnings or errors in case of missing data.
+   * @return
+   */
+  public CsdHealthColor getMissingDataColor() {
+    return missingDataColor;
+  }
+
+  public void setMissingDataColor(CsdHealthColor missingDataColor) {
+    this.missingDataColor = missingDataColor;
   }
 }

@@ -152,7 +152,8 @@
     {
       "type" : "rangerPlugin",
       "extensionId": "ranger_plugin",
-      "pluginType": "KAFKA"
+      "pluginType": "KAFKA",
+      "repositoryStrategy": "uniquePerService"
     }
   ],
   "gateway" : {
@@ -169,7 +170,9 @@
       ],
       "environmentVariables" : {
         "ENV1" : "Hello",
-        "ENV2" : "Hi"
+        "ENV2" : "Hi",
+        "CM_URL" : "${cm_url}",
+        "CM_INTERNAL_URL" : "${cm_internal_url}"
       },
       "referencedEnvironmentVariables" : {
         "CM_VERSION" : "${cm_version}"
@@ -250,7 +253,8 @@
       "description" : "Service Cmd1 Help",
       "roleName" : "ECHO_WEBSERVER",
       "roleCommand" : "role_cmd1",
-      "runMode" : "all"
+      "runMode" : "all",
+      "internal" : "true"
     },
     {
       "name" : "service_cmd2",
@@ -259,6 +263,15 @@
       "roleName" : "ECHO_WEBSERVER",
       "roleCommand" : "role_cmd1",
       "runMode" : "single"
+    },
+    {
+      "name" : "service_cmd3",
+      "label" : "Service Cmd3 Label",
+      "description" : "Service Cmd3 Help",
+      "roleName" : "ECHO_WEBSERVER",
+      "roleCommand" : "role_cmd1",
+      "runMode" : "all",
+      "internal" : "false"
     }
   ],
   "stopRunner" : {
@@ -362,6 +375,9 @@
        "sslClient" : {
          "truststoreFormat" : "pem"
        },
+       "internalCmUser" : {
+         "userRole" : "readOnly"
+       },
        "logging" : {
          "dir" : "/var/log/echo",
          "filename" : "master.log",
@@ -371,14 +387,15 @@
         {
           "type" : "rangerPlugin",
           "extensionId": "ranger_plugin",
-          "pluginType": "KAFKA"
+          "pluginType": "KAFKA",
+          "repositoryStrategy": "uniquePerService"
         }
       ],
       "commands" : [
          {
            "name" : "role_cmd2",
            "label" : "Role Cmd2 Label",
-           "description" : "Role Cmd1 Help",
+           "description" : "Role Cmd2 Help",
            "expectedExitCodes" : [0, 1, 2],
            "commandRunner" : {
              "program" : "scripts/control.sh",
@@ -386,7 +403,22 @@
              "environmentVariables" : {
                "ENV_VAR" : "test value"
              }
-           }
+           },
+           "internal" : "true"
+         },
+         {
+           "name" : "role_cmd3",
+           "label" : "Role Cmd3 Label",
+           "description" : "Role Cmd3 Help",
+           "expectedExitCodes" : [0, 1, 2],
+           "commandRunner" : {
+             "program" : "scripts/control.sh",
+             "args" : ["cmd3"],
+             "environmentVariables" : {
+               "ENV_VAR" : "test value"
+             }
+           },
+           "internal" : "false"
          }
        ],
       "supportBundle" : {
@@ -441,6 +473,18 @@
                {
                  "key" : "ssl.client.truststore.path",
                  "value" : "${ssl_client_truststore_location}"
+               },
+               {
+                 "key" : "echo.ranger.policy.repo",
+                 "value" : "${ranger_repo_name}"
+               },
+               {
+                 "key" : "cm.url",
+                 "value" : "${cm_url}"
+               },
+               {
+                 "key" : "cm.internal.url",
+                 "value" : "${cm_internal_url}"
                }
              ]
            }

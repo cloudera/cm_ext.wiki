@@ -37,18 +37,23 @@ import com.cloudera.csd.validation.references.annotations.Referenced;
 @Referenced(type = ReferenceType.PARAMETER, as = {
     AtlasDependencyExtension.ATLAS_REST_URL_VAR,
     AtlasDependencyExtension.KAFKA_BOOTSTRAP_SERVERS_VAR,
-    AtlasDependencyExtension.KAKFA_ZK_CONNECT_VAR
+    AtlasDependencyExtension.KAFKA_ZK_CONNECT_VAR,
+    AtlasDependencyExtension.KAFKA_SECURITY_PROTOCOL,
+    AtlasDependencyExtension.KAFKA_PRINCIPAL_NAME
 })
 @InterfaceStability.Unstable
 public interface AtlasDependencyExtension extends DependencyExtension {
 
   String ATLAS_REST_URL_VAR = "atlas_rest_url";
   String KAFKA_BOOTSTRAP_SERVERS_VAR = "atlas_kafka_bootstrap_servers";
-  String KAKFA_ZK_CONNECT_VAR = "atlas_kafka_zk_connect";
+  String KAFKA_ZK_CONNECT_VAR = "atlas_kafka_zk_connect";
+  String KAFKA_SECURITY_PROTOCOL = "atlas_kafka_security_protocol";
+  String KAFKA_PRINCIPAL_NAME = "atlas_kafka_principal_name";
 
   /**
-   * When true enables the special lookup behavior that will allow
-   * searching a non-dependency Atlas service in the cluster
+   * Enables special lookup behavior that allows searching for a
+   * non-dependency Atlas service in the cluster
+   * Optional. Defaults to {@link LookupStrategy#DEPENDENCY_CHAIN}
    */
-  boolean isSearchOutsideDependencyChain();
+  LookupStrategy getLookupStrategy();
 }

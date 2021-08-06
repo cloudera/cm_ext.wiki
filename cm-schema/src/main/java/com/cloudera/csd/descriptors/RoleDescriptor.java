@@ -148,6 +148,15 @@ public interface RoleDescriptor
   SslClientDescriptor getSslClient();
 
   /**
+   * Optional. If configured, then indicates that the role would like an internal CM user
+   * created, available in the daemon and in role commands. The username and password are
+   * emitted as environment variables for the role, {@link InternalCmUserDescriptor#CM_USERNAME}
+   * and {@link InternalCmUserDescriptor#CM_PASSWORD}.
+   */
+  @Valid
+  InternalCmUserDescriptor getInternalCmUser();
+
+  /**
    * Can be used to indicate which String parameters are unique identifiers for the
    * role. If specified, Cloudera Manager will initialize the parameters to a unique
    * value at role creation.

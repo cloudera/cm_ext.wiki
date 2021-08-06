@@ -40,7 +40,12 @@ public interface ServiceCommandDescriptor {
     /**
      * Run the role command on one arbitrarily chosen role of the role type.
      */
-    SINGLE;
+    SINGLE,
+    /**
+     * Run the role command on all roles of the applicable role type that are
+     * targeted by the service command's args.
+     */
+    TARGET;
 
     @JsonValue
     public String toJson() {
@@ -66,4 +71,13 @@ public interface ServiceCommandDescriptor {
   String getRoleCommand();
 
   RunMode getRunMode();
+
+  /**
+   * Optional. If configured, it indicates if the command is considered
+   * an internal command that shouldn't be exposed for users to trigger
+   * directly. The default value is false.
+   *
+   * @return true if the command is internal
+   */
+  boolean isInternal();
 }

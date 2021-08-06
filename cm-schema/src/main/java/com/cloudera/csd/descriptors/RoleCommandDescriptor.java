@@ -55,4 +55,13 @@ public interface RoleCommandDescriptor {
    * @return the required role state
    */
   CsdRoleState getRequiredRoleState();
+
+  /**
+   * Optional. If configured, it indicates if the command is considered
+   * an internal command that shouldn't be exposed for users to trigger
+   * directly. The default value is false.
+   *
+   * @return true if the command is internal
+   */
+  boolean isInternal();
 }

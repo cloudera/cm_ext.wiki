@@ -1,0 +1,81 @@
+{
+  "name" : "ECHO",
+  "label" : "ECHO Server",
+  "description" : "The echo service",
+  "version" : 1,
+  "runAs" : {
+    "user" : "echoservice",
+    "group" : "echoservice"
+  },
+  "database" : {
+    "preferredColocationWithRole": "ECHO_MASTER_SERVER",
+    "dbTypeParameter": {
+      "name": "echo_database_type",
+      "label": "ECHO Database type",
+      "description": "ECHO Database type",
+      "type" : "database_type",
+      "validValues": [ "postgresql", "mysql"],
+      "default": "postgresql",
+      "required": true
+    },
+    "dbNameParameter": {
+      "name": "echo_database_name",
+      "label": "ECHO Database Name",
+      "description": "ECHO database name.",
+      "type": "string",
+      "default": "echo",
+      "required": true
+    },
+    "dbHostParameter": {
+      "name": "echo_database_host",
+      "label": "ECHO Database Hostname",
+      "description": "Name of the host where the database is running.",
+      "type": "string",
+      "required": true
+    },
+    "dbPortParameter": {
+      "name": "echo_database_port",
+      "label": "ECHO Database Port",
+      "description": "ECHO database port.",
+      "type": "port",
+      "default": 5432,
+      "required": true
+    },
+    "dbUserParameter": {
+      "name": "echo_database_username",
+      "label": "ECHO Database Username",
+      "description": "ECHO database username",
+      "type": "string",
+      "default": "echo",
+      "required": true
+    },
+    "dbPasswordParameter": {
+      "name": "echo_database_password",
+      "label": "ECHO Database Password",
+      "description": "ECHO database password.",
+      "type": "password",
+      "required": true,
+      "credentialProviderCompatible": true
+    }
+  },
+  "roles" : [
+    {
+      "name" : "ECHO_MASTER_SERVER",
+      "label" : "Master Server",
+      "pluralLabel" : "Master Servers",
+      "startRunner" : {
+         "program" : "scripts/control.sh"
+      },
+      "configWriter" : {
+        "generators" : [
+          {
+            "filename" : "sample_xml_file.xml",
+            "configFormat" : "hadoop_xml",
+            "includedParams" : ["echo_database_type", "echo_database_name", "echo_database_host",
+                "echo_database_port", "echo_database_username", "echo_database_password"]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -27,6 +27,7 @@ import com.google.common.collect.Lists;
 
 import java.util.List;
 
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 
@@ -50,6 +51,11 @@ abstract public class AbstractMonitoringValidatorBaseTest {
   public static void setup() {
     serviceDescriptor = mock(ServiceMonitoringDefinitionsDescriptor.class);
     doReturn(SERVICE_NAME).when(serviceDescriptor).getName();
+  }
+
+  @AfterClass
+  public static void cleanup() {
+    serviceDescriptor = null;
   }
 
   @Before

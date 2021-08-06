@@ -37,6 +37,11 @@ public interface ClassAndConfigsExtension extends DependencyExtension {
   @NotNull
   String getClassName();
 
+  /**
+   * An optional classpath.
+   */
+  String getClasspath();
+
   @Valid
   List<ExtensionConfigEntry> getConfigs();
 }

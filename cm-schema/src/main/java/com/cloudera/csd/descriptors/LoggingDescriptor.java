@@ -29,9 +29,23 @@ import javax.validation.Valid;
 import org.hibernate.validator.constraints.NotBlank;
 
 /**
- * Describes the logging context.
+ * Describes the logging setup for a role type.
+ *
+ * When this descriptor is present: a role log is setup, standard logging parameters
+ * are added automatically, and associated substitutions vars are available in the SDL.
+ *
+ * When this descriptor is absent, no parameters are automatically added, and no logging
+ * is setup for the role type.
  */
-@Referenced(type=ReferenceType.PARAMETER, as={"log_dir"})
+@Referenced(
+    type = ReferenceType.PARAMETER,
+    as = {
+        "log_dir",
+        // these are only avail when loggingType is LOG4J or LOGBACK
+        "log_threshold", "max_log_size", "max_log_backup_index",
+        // these are only avail when loggingType is GLOG
+        "glog_logbuflevel", "glog_maxlogsize", "glog_minloglevel", "glog_verbose"
+    })
 public interface LoggingDescriptor {
 
   /**

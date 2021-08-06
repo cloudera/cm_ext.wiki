@@ -29,11 +29,12 @@ import com.cloudera.csd.descriptors.CsdRoleState;
 import com.cloudera.csd.descriptors.GatewayDescriptor;
 import com.cloudera.csd.descriptors.GracefulStopDescriptor;
 import com.cloudera.csd.descriptors.CertificateFileFormat;
+import com.cloudera.csd.descriptors.InternalCmUserDescriptor;
+import com.cloudera.csd.descriptors.InternalCmUserRole;
 import com.cloudera.csd.descriptors.LegacyProvidesKms;
 import com.cloudera.csd.descriptors.PlacementRuleDescriptor;
 import com.cloudera.csd.descriptors.PlacementRuleDescriptor.AlwaysWithRule;
 import com.cloudera.csd.descriptors.PlacementRuleDescriptor.NeverWithRule;
-import com.cloudera.csd.descriptors.ProvidesKms;
 import com.cloudera.csd.descriptors.RoleCommandDescriptor;
 import com.cloudera.csd.descriptors.RoleDescriptor;
 import com.cloudera.csd.descriptors.RoleExternalLink;
@@ -58,6 +59,8 @@ import com.cloudera.csd.descriptors.dependencyExtension.ClassAndConfigsExtension
 import com.cloudera.csd.descriptors.dependencyExtension.DependencyExtension;
 import com.cloudera.csd.descriptors.dependencyExtension.ExtensionConfigEntry;
 import com.cloudera.csd.descriptors.dependencyExtension.LineageExtension;
+import com.cloudera.csd.descriptors.dependencyExtension.RangerPluginExtension;
+import com.cloudera.csd.descriptors.dependencyExtension.RangerPluginExtension.RepositoryStrategy;
 import com.cloudera.csd.descriptors.generators.AuxConfigGenerator;
 import com.cloudera.csd.descriptors.generators.ConfigEntry;
 import com.cloudera.csd.descriptors.generators.ConfigGenerator;
@@ -167,6 +170,8 @@ public class JsonSdlParserTest {
     ImmutableMap.Builder expectedEnvVars = new Builder();
     expectedEnvVars.put("ENV1", "Hello");
     expectedEnvVars.put("ENV2", "Hi");
+    expectedEnvVars.put("CM_URL", "${cm_url}");
+    expectedEnvVars.put("CM_INTERNAL_URL", "${cm_internal_url}");
     assertEquals(expectedEnvVars.build(), runner.getEnvironmentVariables());
     ImmutableMap.Builder expectedRefEnvVars = new Builder();
     expectedRefEnvVars.put("CM_VERSION", "${cm_version}");
@@ -220,6 +225,9 @@ public class JsonSdlParserTest {
     SslClientDescriptor sslClient = master.getSslClient();
     assertNotNull(sslClient);
     assertEquals(CertificateFileFormat.PEM, sslClient.getTruststoreFormat());
+
+    InternalCmUserDescriptor internalUser = master.getInternalCmUser();
+    assertEquals(InternalCmUserRole.READ_ONLY, internalUser.getUserRole());
 
     assertNotNull(master.getLogging());
     assertEquals("master.log.dir", master.getLogging().getConfigName());
@@ -343,21 +351,27 @@ public class JsonSdlParserTest {
         "sample_master_peer_file.properties"), foundGenerators);
 
     assertNotNull(descriptor.getCommands());
-    assertEquals(2, descriptor.getCommands().size());
+    assertEquals(3, descriptor.getCommands().size());
     int found = 0;
     for (ServiceCommandDescriptor cmd : descriptor.getCommands()) {
       assertEquals("role_cmd1", cmd.getRoleCommand());
       if (cmd.getName().equals("service_cmd1")) {
         assertEquals(RunMode.ALL, cmd.getRunMode());
+        assertTrue(cmd.isInternal());
         found++;
       } else if (cmd.getName().equals("service_cmd2")) {
         assertEquals(RunMode.SINGLE, cmd.getRunMode());
+        assertFalse(cmd.isInternal());
+        found++;
+      } else if(cmd.getName().equals("service_cmd3")) {
+        assertEquals(RunMode.ALL, cmd.getRunMode());
+        assertFalse(cmd.isInternal());
         found++;
       } else {
         fail();
       }
     }
-    assertEquals(2, found);
+    assertEquals(3, found);
 
     // Service health tests
     {
@@ -602,6 +616,9 @@ public class JsonSdlParserTest {
           found++;
         }
       } else if (ext.getExtensionId().equals("ranger_plugin")) {
+        RangerPluginExtension ranger = (RangerPluginExtension) ext;
+        assertEquals("KAFKA", ranger.getPluginType());
+        assertEquals(RepositoryStrategy.UNIQUE_PER_SERVICE, ranger.getRepositoryStrategy());
         found++;
       } else {
         fail("Found unexpected extension: " + ext.getExtensionId());
@@ -846,7 +863,7 @@ public class JsonSdlParserTest {
     assertEquals(2, rds.get("ECHO_MASTER_SERVER").getKerberosPrincipals().size());
     assertNull(rds.get("ECHO_WEBSERVER").getKerberosPrincipals());
 
-    // check the requiredRoleState is parsed correctly
+    // check that the requiredRoleState and internal parameters for role commands are parsed correctly
     if (descriptor.getRoles() != null) {
       for (RoleDescriptor role : descriptor.getRoles()) {
         if ("ECHO_WEBSERVER".equals(role.getName())) {
@@ -854,12 +871,18 @@ public class JsonSdlParserTest {
             if (roleCmd.getName().equals("role_cmd1")) {
               assertEquals(CsdRoleState.RUNNING,
                   roleCmd.getRequiredRoleState());
+              assertFalse(roleCmd.isInternal());
             }
           }
         } else if ("ECHO_MASTER_SERVER".equals(role.getName())) {
           for (RoleCommandDescriptor roleCmd : role.getCommands()) {
             if (roleCmd.getName().equals("role_cmd2")) {
               assertEquals(null, roleCmd.getRequiredRoleState());
+              assertTrue(roleCmd.isInternal());
+            }
+            if (roleCmd.getName().equals("role_cmd3")) {
+              assertEquals(null, roleCmd.getRequiredRoleState());
+              assertFalse(roleCmd.isInternal());
             }
           }
         }

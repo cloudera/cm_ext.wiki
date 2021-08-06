@@ -16,6 +16,8 @@
 package com.cloudera.csd.descriptors.dependencyExtension;
 
 import com.cloudera.csd.descriptors.InterfaceStability.Unstable;
+import com.fasterxml.jackson.annotation.JsonValue;
+import com.google.common.base.CaseFormat;
 
 import javax.validation.constraints.NotNull;
 
@@ -31,4 +33,33 @@ public interface DependencyExtension {
    */
   @NotNull
   String getExtensionId();
+
+  /**
+   * Normally a DependencyExtension expects a direct service dependency
+   * declared in the CSD, but an extension can optionally support different ways
+   * to define its relationship to another service.
+   * LookupStrategy defines how to look up the actual service that the extension
+   * relates to.
+   * This could be used in special cases, eg. where a direct dependency would create
+   * a cyclic graph of dependencies, which is illegal.
+   */
+  enum LookupStrategy {
+    /** Search in the dependency chain. */
+    DEPENDENCY_CHAIN,
+    /** Search in the local cluster or in the data context */
+    LOCAL_OR_DATA_CONTEXT,
+    /**
+     * Search for a service dependent on this service, directly or indirectly.
+     * Note this is only possible when a single instance of a service type exists
+     * in the same cluster
+     */
+    INVERTED_DEPENDENCY_CHAIN;
+
+    @JsonValue
+    public String toJson() {
+      return CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, name());
+    }
+  }
+
+  LookupStrategy DEFAULT_LOOKUP_STRATEGY = LookupStrategy.DEPENDENCY_CHAIN;
 }

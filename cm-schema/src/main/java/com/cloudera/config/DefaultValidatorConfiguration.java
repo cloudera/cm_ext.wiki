@@ -25,17 +25,16 @@ import com.cloudera.csd.descriptors.ServiceMonitoringDefinitionsDescriptor;
 import com.cloudera.csd.validation.components.ServiceDescriptorValidatorImpl;
 import com.cloudera.csd.validation.components.ServiceMonitoringDefinitionsDescriptorValidatorImpl;
 import com.cloudera.csd.validation.constraints.AutoConfigSharesValidValidator;
-import com.cloudera.csd.validation.constraints.DeprecatedCsdFeature;
 import com.cloudera.csd.validation.constraints.DeprecatedCsdFeatureValidator;
 import com.cloudera.csd.validation.constraints.ExistingRoleTypeValidator;
 import com.cloudera.csd.validation.constraints.ExistingServiceTypeValidator;
 import com.cloudera.csd.validation.constraints.ExpressionValidator;
+import com.cloudera.csd.validation.constraints.MutuallyExclusiveTypeValidator;
 import com.cloudera.csd.validation.constraints.RequiresSubdirValidator;
 import com.cloudera.csd.validation.constraints.URLIterableValidator;
 import com.cloudera.csd.validation.constraints.UniqueFieldValidator;
 import com.cloudera.csd.validation.constraints.UniqueRoleTypeValidator;
 import com.cloudera.csd.validation.constraints.UniqueServiceTypeValidator;
-import com.cloudera.csd.validation.constraints.MutuallyExclusiveTypeValidator;
 import com.cloudera.csd.validation.constraints.UniqueTypeValidator;
 import com.cloudera.csd.validation.constraints.ValidServiceDependencyValidator;
 import com.cloudera.csd.validation.constraints.components.AutoConfigSharesValidValidatorImpl;
@@ -43,12 +42,12 @@ import com.cloudera.csd.validation.constraints.components.DeprecatedCsdFeatureVa
 import com.cloudera.csd.validation.constraints.components.ExistingRoleTypeValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.ExistingServiceTypeValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.ExpressionValidatorImpl;
+import com.cloudera.csd.validation.constraints.components.MutuallyExclusiveTypeValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.RequiresSubdirValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.URLIterableValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.UniqueFieldValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.UniqueRoleTypeValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.UniqueServiceTypeValidatorImpl;
-import com.cloudera.csd.validation.constraints.components.MutuallyExclusiveTypeValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.UniqueTypeValidatorImpl;
 import com.cloudera.csd.validation.constraints.components.ValidServiceDependencyValidatorImpl;
 import com.cloudera.csd.validation.monitoring.components.MetricNameFormatValidatorImpl;
@@ -135,6 +134,7 @@ public class DefaultValidatorConfiguration {
       "HIVE",
       "SOLR",
       "SQOOP",
+      "SQOOP_CLIENT",
       "KS_INDEXER",
       "SENTRY",
       "AWS_S3",
@@ -145,7 +145,11 @@ public class DefaultValidatorConfiguration {
       "HIVE_EXEC",
       "HIVE_ON_TEZ",
       "HIVE_LLAP",
-      "CORE_SETTINGS"
+      "CORE_SETTINGS",
+      "ECS",
+      // additional dependency connectors
+      "HMS", "HS2",
+      "DOCKER"
     );
     return serviceTypes;
   }
@@ -201,7 +205,10 @@ public class DefaultValidatorConfiguration {
       "SENTRY_SERVER",
       "AUTHSERVER",
       "AUTH_LOAD_BALANCER",
-      "STORAGEOPERATIONS"
+      "STORAGEOPERATIONS",
+      "ECS_SERVER",
+      "ECS_AGENT",
+      "DOCKER_SERVER"
     );
   }
 

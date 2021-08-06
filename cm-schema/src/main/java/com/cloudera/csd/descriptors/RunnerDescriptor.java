@@ -15,10 +15,7 @@
 // limitations under the License.
 package com.cloudera.csd.descriptors;
 
-import static com.cloudera.csd.validation.references.annotations.SubstitutionType.PARAMETERS;
-import static com.cloudera.csd.validation.references.annotations.SubstitutionType.HOST;
-import static com.cloudera.csd.validation.references.annotations.SubstitutionType.GROUP;
-import static com.cloudera.csd.validation.references.annotations.SubstitutionType.USER;
+import static com.cloudera.csd.validation.references.annotations.SubstitutionType.*;
 
 import com.cloudera.csd.descriptors.InterfaceStability.Unstable;
 import com.cloudera.csd.validation.references.annotations.AvailableSubstitutions;
@@ -38,10 +35,10 @@ public interface RunnerDescriptor {
   @NotBlank
   String getProgram();
 
-  @AvailableSubstitutions(type={PARAMETERS, HOST, GROUP, USER})
+  @AvailableSubstitutions(type={PARAMETERS, HOST, GROUP, USER, PRINCIPAL, CM_URL, CM_INTERNAL_URL})
   List<String> getArgs();
 
-  @AvailableSubstitutions(type={PARAMETERS, HOST, GROUP, USER})
+  @AvailableSubstitutions(type={PARAMETERS, HOST, GROUP, USER, PRINCIPAL, CM_URL, CM_INTERNAL_URL})
   Map<String, String> getEnvironmentVariables();
 
   @Unstable

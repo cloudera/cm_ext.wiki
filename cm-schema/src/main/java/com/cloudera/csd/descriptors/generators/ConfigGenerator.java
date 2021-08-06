@@ -71,4 +71,12 @@ public interface ConfigGenerator {
 
   public interface GFlagsGenerator extends ConfigGenerator {
   }
+
+  interface JinjaGenerator extends ConfigGenerator {
+    /**
+     * The jinja template file to be used, it has to be an auxiliary file (placed under aux subdirectory)
+     */
+    @NotBlank
+    String getTemplate();
+  }
 }

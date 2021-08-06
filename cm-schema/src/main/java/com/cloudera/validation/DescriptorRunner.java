@@ -32,6 +32,7 @@ import java.util.Set;
 
 import com.google.common.collect.Sets;
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang.exception.ExceptionUtils;
 
 /**
  * This class runs validations on entities using a matched {@link #Parser} and
@@ -57,7 +58,7 @@ public class DescriptorRunner<T> implements ValidationRunner {
       stream = new FileInputStream(target);
       return run(target, IOUtils.toByteArray(stream), writer);
     } catch (Exception e) {
-      writer.write(String.format("==> %s\n", e.getMessage()));
+      writer.write(String.format("==> %s\n", ExceptionUtils.getStackTrace(e)));
       return false;
     } finally {
       IOUtils.closeQuietly(stream);
@@ -111,7 +112,7 @@ public class DescriptorRunner<T> implements ValidationRunner {
           e.getKnownPropertyIds().toString()));
       return false;
     } catch (Exception e) {
-      writer.write(String.format("==> %s\n", e.getMessage()));
+      writer.write(String.format("==> %s\n", ExceptionUtils.getStackTrace(e)));
       return false;
     }
   }

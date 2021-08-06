@@ -15,8 +15,10 @@
 // limitations under the License.
 package com.cloudera.csd.validation.references.components;
 
+import static com.cloudera.csd.validation.references.components.ReferencesHelper.extractEffectiveName;
+import static com.cloudera.csd.validation.references.components.ReferencesHelper.extractReferencedAsNames;
+
 import com.cloudera.csd.validation.references.DescriptorPath;
-import com.cloudera.csd.validation.references.naming.NameMapping;
 import com.cloudera.csd.validation.references.annotations.Named;
 import com.cloudera.csd.validation.references.annotations.Referenced;
 import com.google.common.base.Joiner;
@@ -26,8 +28,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -35,8 +35,6 @@ import java.util.LinkedList;
 import java.util.Set;
 
 import javax.validation.ElementKind;
-
-import org.springframework.util.ReflectionUtils;
 
 /**
  * An implementation of a DescriptorPath
@@ -230,20 +228,6 @@ public class DescriptorPathImpl implements DescriptorPath {
     return addToHead(new PropertyNode(name, isIterable, null, method));
   }
 
-  private String extractEffectiveName(Object obj, Named named) {
-    String effectiveName = ReflectionHelper.propertyValueByName(obj, named.value(), String.class);
-    Class<? extends NameMapping> mappingClass = named.namedBy();
-    try {
-      Constructor<? extends NameMapping> ctor = mappingClass.getConstructor();
-      ReflectionUtils.makeAccessible(ctor);
-      NameMapping mapping = ctor.newInstance();
-      effectiveName = mapping.apply(effectiveName);
-    } catch (NoSuchMethodException | IllegalAccessException | InstantiationException | InvocationTargetException e) {
-      throw new RuntimeException(e);
-    }
-    return effectiveName;
-  }
-
   /**
    * Given a bean object, creates and adds a bean node to the path.
    *
@@ -261,7 +245,7 @@ public class DescriptorPathImpl implements DescriptorPath {
     // use that name instead.
     Referenced referenced = ReflectionHelper.findAnnotation(obj.getClass(), Referenced.class);
     if ((referenced != null) && (referenced.as().length != 0)) {
-      names = referenced.as();
+      names = extractReferencedAsNames(obj, referenced);
     }
     return addToHead(new BeanNode(
         names.length == 1 ? names[0] : Arrays.toString(names),

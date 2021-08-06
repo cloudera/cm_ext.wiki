@@ -33,7 +33,6 @@ import org.hibernate.validator.constraints.NotBlank;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 
@@ -198,7 +197,7 @@ public class ServiceDescriptorValidatorImplTest {
             "substitutions [ssl_enabled]. Substitutions available: [" +
             "ssl_client_truststore_location, " +
             "ssl_client_truststore_password, " +
-            "host, group, user]"),
+            "host, group, user, principal, cm_url, cm_internal_url]"),
         errors);
   }
 
@@ -211,7 +210,7 @@ public class ServiceDescriptorValidatorImplTest {
             "substitutions [ssl_client_truststore_location]. Substitutions " +
             "available: [ssl_enabled, ssl_server_keystore_location, " +
             "ssl_server_keystore_password, ssl_server_keystore_keypassword, " +
-            "host, group, user]"),
+            "host, group, user, principal, cm_url, cm_internal_url]"),
         errors);
   }
 

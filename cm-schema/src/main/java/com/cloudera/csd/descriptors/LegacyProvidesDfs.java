@@ -15,9 +15,12 @@
 // limitations under the License.
 package com.cloudera.csd.descriptors;
 
-import static com.cloudera.csd.validation.references.annotations.SubstitutionType.PARAMETERS;
+import static com.cloudera.csd.validation.references.annotations.SubstitutionType.*;
+import static com.cloudera.csd.validation.references.annotations.SubstitutionType.CM_INTERNAL_URL;
 
 import com.cloudera.csd.validation.references.annotations.AvailableSubstitutions;
+
+import java.util.Map;
 
 import org.hibernate.validator.constraints.NotBlank;
 
@@ -44,4 +47,28 @@ public interface LegacyProvidesDfs {
    */
   @AvailableSubstitutions(type={PARAMETERS})
   public String getWebInterface();
+
+  /**
+   * The role name which has the privilege to perform storage operations.
+   *
+   * @return the roleName
+   */
+  public String getRoleName();
+
+  public interface StorageOperationsInvocationDescriptor {
+    /**
+     * Define environment variables. Using references in values is allowed: the
+     * substitutions are sourced from the context of the role indicated by {@link #getRoleName()}.
+     * @return
+     */
+    @AvailableSubstitutions(type={PARAMETERS, HOST, GROUP, USER, CM_URL, CM_INTERNAL_URL})
+    Map<String, String> getEnvironmentVariables();
+  }
+
+  /**
+   * Optional. Allows to control implementation aspects of how the hdfs.sh script is invoked.
+   * Notably, the hdfs.sh script is invoked for 'mkdir' operations.
+   * @return
+   */
+  StorageOperationsInvocationDescriptor getStorageOperationsInvocation();
 }

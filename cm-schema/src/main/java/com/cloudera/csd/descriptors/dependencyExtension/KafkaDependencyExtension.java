@@ -25,16 +25,26 @@ import com.cloudera.csd.validation.references.annotations.Referenced;
  * via client configs.
  * CM will provide values for additional variables that can be used in
  * substitutions as necessary to produce ranger configs.
- * Provided variables: ${kafka_brokers_list}, ${kafka_zk_quorum}
+ * Provided variables: ${kafka_brokers_list}, ${kafka_zk_quorum}, ${kafka_security_protocol}, ${kafka_principal_name}
  */
 @Referenced(type = ReferenceType.PARAMETER, as = {
     KafkaDependencyExtension.BROKERS_LIST_VAR,
-    KafkaDependencyExtension.ZK_QUORUM_VAR
+    KafkaDependencyExtension.ZK_QUORUM_VAR,
+    KafkaDependencyExtension.BROKERS_SECURITY_PROTOCOL,
+    KafkaDependencyExtension.PRINCIPAL_NAME,
+    KafkaDependencyExtension.METRICS_SCHEME,
+    KafkaDependencyExtension.METRICS_USER,
+    KafkaDependencyExtension.METRICS_PASSWORD
 })
 @InterfaceStability.Unstable
 public interface KafkaDependencyExtension extends DependencyExtension {
 
   String BROKERS_LIST_VAR = "kafka_brokers_list";
   String ZK_QUORUM_VAR = "kafka_zk_quorum";
+  String BROKERS_SECURITY_PROTOCOL = "kafka_security_protocol";
+  String PRINCIPAL_NAME = "kafka_principal_name";
+  String METRICS_SCHEME = "kafka_metrics_scheme";
+  String METRICS_USER = "kafka_metrics_user";
+  String METRICS_PASSWORD = "kafka_metrics_password";
 
 }

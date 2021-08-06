@@ -39,6 +39,8 @@ public enum SubstitutionType {
   USER,
   GROUP,
   PRINCIPAL,
+  CM_URL,
+  CM_INTERNAL_URL,
   HEALTH(ImmutableList.of("status.count", "status.message", "metric.value"));
 
   private List<String> vars;

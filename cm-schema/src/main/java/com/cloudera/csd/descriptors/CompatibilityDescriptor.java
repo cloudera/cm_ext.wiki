@@ -15,6 +15,9 @@
 // limitations under the License.
 package com.cloudera.csd.descriptors;
 
+import com.fasterxml.jackson.annotation.JsonValue;
+import com.google.common.base.CaseFormat;
+
 import javax.validation.constraints.Min;
 
 /**
@@ -66,4 +69,31 @@ public interface CompatibilityDescriptor {
    * be available for all versions of CDH.
    */
   VersionRange getCdhVersion();
+
+  enum PlatformType {
+    /**
+     * Identifies the public cloud platform.
+     */
+    PUBLIC_CLOUD,
+    /**
+     * Identifies a on-premises data center platform, which might include
+     * private cloud for recent releases.
+     */
+    DATA_CENTER;
+
+    @JsonValue
+    public String toJson() {
+      return CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, name());
+    }
+  }
+
+  /**
+   * The entire CSD can be specific for a particular platform.
+   * When this is specified, Cloudera Manager will only load the CSD in context
+   * of the correct environment matching the indicated platform.
+   * In other words, to make some parameters or configs conditional based on the
+   * platform, different CSDs are needed.
+   * @since 7.1.5
+   */
+  PlatformType getPlatform();
 }

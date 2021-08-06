@@ -54,4 +54,9 @@ public interface RunAs {
    * non-secure clusters.
    */
   String getPrincipal();
+
+  /**
+   * Where user/group/principal parameters are visible in the add wizard.
+   */
+  boolean isConfigurableInWizard();
 }

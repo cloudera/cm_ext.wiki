@@ -143,6 +143,9 @@ public interface ServiceDescriptor {
   @Valid
   ServiceInitDescriptor getServiceInit();
 
+  @Valid
+  DecommissionInfoDescriptor getDecommissionInfo();
+
   /**
    * @deprecated Create a ProvidesDfs inside the list {@link #getProvidesConnectors()}
    *             The 'connectorType' should be DfsConnector
@@ -217,4 +220,10 @@ public interface ServiceDescriptor {
   })
   @Valid
   List<HealthTestDescriptor> getHealthTests();
+
+  /**
+   * Optional database used by this service.
+   */
+  @Valid
+  DatabaseDescriptor getDatabase();
 }

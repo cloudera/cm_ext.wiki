@@ -29,7 +29,7 @@ public interface ConfigEntry {
   @AvailableSubstitutions(type={PARAMETERS, HOST, GROUP, USER})
   String getKey();
 
-  @AvailableSubstitutions(type={PARAMETERS, HOST, GROUP, USER})
+  @AvailableSubstitutions(type={PARAMETERS, HOST, GROUP, USER, PRINCIPAL, CM_URL, CM_INTERNAL_URL})
   String getValue();
 
   /** Type of the entry. If none is specified, it defaults to "simple". */

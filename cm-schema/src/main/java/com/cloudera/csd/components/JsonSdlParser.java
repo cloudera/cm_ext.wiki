@@ -17,13 +17,13 @@ package com.cloudera.csd.components;
 
 import com.cloudera.common.Parser;
 import com.cloudera.csd.descriptors.PlacementRuleDescriptor.AlwaysWithAnyRule;
+import com.cloudera.csd.descriptors.PlacementRuleDescriptor.AlwaysWithRule;
 import com.cloudera.csd.descriptors.PlacementRuleDescriptor.NeverWithRule;
 import com.cloudera.csd.descriptors.ProvidesAtlas;
 import com.cloudera.csd.descriptors.ProvidesDfs;
 import com.cloudera.csd.descriptors.ProvidesKms;
 import com.cloudera.csd.descriptors.ProvidesRanger;
 import com.cloudera.csd.descriptors.ServiceDescriptor;
-import com.cloudera.csd.descriptors.PlacementRuleDescriptor.AlwaysWithRule;
 import com.cloudera.csd.descriptors.SslClientDescriptor.JksSslClientDescriptor;
 import com.cloudera.csd.descriptors.SslClientDescriptor.PemSslClientDescriptor;
 import com.cloudera.csd.descriptors.SslServerDescriptor.JksSslServerDescriptor;
@@ -33,17 +33,23 @@ import com.cloudera.csd.descriptors.dependencyExtension.ClassAndConfigsExtension
 import com.cloudera.csd.descriptors.dependencyExtension.ClusterInfoExtension;
 import com.cloudera.csd.descriptors.dependencyExtension.DirectoryExtension;
 import com.cloudera.csd.descriptors.dependencyExtension.KafkaDependencyExtension;
+import com.cloudera.csd.descriptors.dependencyExtension.KafkaExternalAccountsExtension;
+import com.cloudera.csd.descriptors.dependencyExtension.KuduDependencyExtension;
 import com.cloudera.csd.descriptors.dependencyExtension.LineageExtension;
 import com.cloudera.csd.descriptors.dependencyExtension.RangerPluginExtension;
+import com.cloudera.csd.descriptors.dependencyExtension.SchemaRegistryDependencyExtension;
 import com.cloudera.csd.descriptors.generators.ConfigGenerator.GFlagsGenerator;
 import com.cloudera.csd.descriptors.generators.ConfigGenerator.HadoopXMLGenerator;
+import com.cloudera.csd.descriptors.generators.ConfigGenerator.JinjaGenerator;
 import com.cloudera.csd.descriptors.generators.ConfigGenerator.PropertiesGenerator;
 import com.cloudera.csd.descriptors.health.EntityMetricHealthTestDescriptor;
 import com.cloudera.csd.descriptors.health.EntityStatusHealthTestDescriptor;
 import com.cloudera.csd.descriptors.health.HealthAggregationDescriptor.NonSingletonAggregationDescriptor;
 import com.cloudera.csd.descriptors.health.HealthAggregationDescriptor.SingletonAggregationDescriptor;
 import com.cloudera.csd.descriptors.parameters.BooleanParameter;
+import com.cloudera.csd.descriptors.parameters.DbTypeParameter;
 import com.cloudera.csd.descriptors.parameters.DoubleParameter;
+import com.cloudera.csd.descriptors.parameters.ExternalAccountListParameter;
 import com.cloudera.csd.descriptors.parameters.LongParameter;
 import com.cloudera.csd.descriptors.parameters.MemoryParameter;
 import com.cloudera.csd.descriptors.parameters.PasswordParameter;
@@ -97,7 +103,10 @@ public class JsonSdlParser implements Parser<ServiceDescriptor> {
       @JsonSubTypes.Type(value = PathParameter.class, name = "path"),
       @JsonSubTypes.Type(value = PasswordParameter.class, name = "password"),
       @JsonSubTypes.Type(value = PortNumberParameter.class, name = "port"),
-      @JsonSubTypes.Type(value = ProvidedParameter.class, name = "provided")})
+      @JsonSubTypes.Type(value = ProvidedParameter.class, name = "provided"),
+      @JsonSubTypes.Type(value = DbTypeParameter.class, name = "database_type"),
+      @JsonSubTypes.Type(value = ExternalAccountListParameter.class, name = "external_account_list")
+  })
   interface ParameterMixin {
   }
 
@@ -108,7 +117,8 @@ public class JsonSdlParser implements Parser<ServiceDescriptor> {
   @JsonSubTypes({
       @JsonSubTypes.Type(value = HadoopXMLGenerator.class, name = "hadoop_xml"),
       @JsonSubTypes.Type(value = PropertiesGenerator.class, name = "properties"),
-      @JsonSubTypes.Type(value = GFlagsGenerator.class, name = "gflags")})
+      @JsonSubTypes.Type(value = GFlagsGenerator.class, name = "gflags"),
+      @JsonSubTypes.Type(value = JinjaGenerator.class, name = "jinja")})
   interface GeneratorMixin {
   }
 
@@ -123,7 +133,11 @@ public class JsonSdlParser implements Parser<ServiceDescriptor> {
       @JsonSubTypes.Type(value = LineageExtension.class, name = "lineage"),
       @JsonSubTypes.Type(value = RangerPluginExtension.class, name = "rangerPlugin"),
       @JsonSubTypes.Type(value = KafkaDependencyExtension.class, name = "kafkaDependency"),
-      @JsonSubTypes.Type(value = AtlasDependencyExtension.class, name = "atlasDependency")})
+      @JsonSubTypes.Type(value = KuduDependencyExtension.class, name = "kuduDependency"),
+      @JsonSubTypes.Type(value = AtlasDependencyExtension.class, name = "atlasDependency"),
+      @JsonSubTypes.Type(value = SchemaRegistryDependencyExtension.class, name = "schemaRegistryDependency"),
+      @JsonSubTypes.Type(value = KafkaExternalAccountsExtension.class, name = "kafkaExternalAccounts"),
+  })
   interface DependencyExtensionMixin {
   }
 

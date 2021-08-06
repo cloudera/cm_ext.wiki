@@ -57,4 +57,11 @@ public interface CreateHdfsDirDescriptor {
   @NotNull
   @FilePermission
   String getPermissions();
+
+  /**
+   * This is generally not used outside of Cloudera.
+   * Specifically needed when HDFS depends on this service.
+   */
+  @InterfaceStability.Unstable
+  boolean isInvertedDFSDependency();
 }

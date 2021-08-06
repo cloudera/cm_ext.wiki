@@ -44,4 +44,19 @@ public @interface Referenced {
    * a hardcoded name or list of names.
    */
   String[] as() default {};
+
+  /**
+   * Only valid when using {@link #as()}: this allows choosing the method used
+   * to produce the actual names of the generated references.
+   * Default is HARDCODED_NAMES: each String is the literal name of a reference.
+   * If using PROPERTY_NAMES, then the String value in {@link #as()} is used as
+   * a property name, and the property value is used as the name: if the property
+   * is a bean then @Named is also honored.
+   */
+  ReferenceNamingMode asNamingMode() default ReferenceNamingMode.HARDCODED_NAMES;
+
+  enum ReferenceNamingMode {
+    HARDCODED_NAMES,
+    PROPERTY_NAMES
+  }
 }

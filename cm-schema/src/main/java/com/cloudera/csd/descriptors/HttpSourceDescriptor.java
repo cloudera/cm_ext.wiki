@@ -17,6 +17,7 @@ package com.cloudera.csd.descriptors;
 
 import static com.cloudera.csd.validation.references.annotations.SubstitutionType.HOST;
 import static com.cloudera.csd.validation.references.annotations.SubstitutionType.PARAMETERS;
+import static com.cloudera.csd.validation.references.annotations.SubstitutionType.PRINCIPAL;
 
 import com.cloudera.csd.validation.constraints.Expression;
 import com.cloudera.csd.validation.references.annotations.AvailableSubstitutions;
@@ -59,4 +60,29 @@ public interface HttpSourceDescriptor {
    */
   @AvailableSubstitutions(type={PARAMETERS})
   String getSslEnabled();
+
+  /**
+   * Optional. Whether Kerberos authentication should be used when collecting
+   * metrics. By default, this is independent of any other Kerberos settings,
+   * and turned off. PARAMETERS substitution is available. Referencing the same
+   * parameter as the service-level setting links the two together.
+   *
+   * @return After substitutions, "true" or "kerberos" (case-insensitive) to
+   *         enable Kerberos for metrics collection, any other string to disable
+   *         it.
+   */
+  @AvailableSubstitutions(type={PARAMETERS})
+  String getKerberosEnabled();
+
+  /**
+   * The primary component of an optional Kerberos principal to authenticate as
+   * for metrics collection. The instance component is assumed to be ${host}.
+   * If not provided, an unspecified default is used. PARAMETERS substitution is
+   * available. The principal of the role itself can also be referenced using
+   * ${principal}.
+   *
+   * @return Metrics collection Kerberos principal primary
+   */
+  @AvailableSubstitutions(type={PARAMETERS, PRINCIPAL})
+  String getKerberosPrincipal();
 }

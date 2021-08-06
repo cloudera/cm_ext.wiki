@@ -15,6 +15,8 @@
 // limitations under the License.
 package com.cloudera.csd.validation.references.components;
 
+import static com.cloudera.csd.validation.references.components.ReferencesHelper.extractReferencedAsNames;
+
 import com.cloudera.csd.StringInterpolator;
 import com.cloudera.csd.validation.references.DescriptorPath;
 import com.cloudera.csd.validation.references.DescriptorPath.BeanDescriptorNode;
@@ -184,10 +186,11 @@ public class ReferenceValidatorImpl implements ReferenceValidator {
           DescriptorNode headNode = refPath.getHeadNode();
           boolean addedNames = false;
           if (ElementKind.BEAN.equals(headNode.getKind())) {
-            Referenced referenced = ReflectionHelper.findAnnotation(
-                ((BeanNode) headNode).getBean().getClass(), Referenced.class);
+            Object beanObject = ((BeanNode) headNode).getBean();
+            Referenced referenced = ReflectionHelper.findAnnotation(beanObject.getClass(), Referenced.class);
             if (null != referenced && referenced.as().length > 0) {
-              for (String name : referenced.as()) {
+              String[] referenceNames = extractReferencedAsNames(beanObject, referenced);
+              for (String name : referenceNames) {
                 refs.put(entry.getKey(), name);
               }
               addedNames = true;
@@ -198,7 +201,8 @@ public class ReferenceValidatorImpl implements ReferenceValidator {
             if (activatesExtensions != null) {
               for (Class additional : activatesExtensions.value()) {
                 referenced = ReflectionHelper.findAnnotation(additional, Referenced.class);
-                for (String name : referenced.as()) {
+                String[] referenceNames = extractReferencedAsNames(beanObject, referenced);
+                for (String name : referenceNames) {
                   refs.put(entry.getKey(), name);
                 }
               }

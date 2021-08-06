@@ -139,7 +139,7 @@ public class JsonUtil {
    * @param <T>
    * @return
    */
-  public static <T> T valueFromStream(TypeReference<?> typeReference,
+  public static <T> T valueFromStream(TypeReference<T> typeReference,
       InputStream is) {
     try {
       return OBJECT_MAPPER.readValue(is, typeReference);

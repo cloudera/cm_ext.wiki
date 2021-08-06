@@ -18,6 +18,7 @@ package com.cloudera.csd.validation.references.constraints;
 import com.cloudera.csd.validation.references.DescriptorPath;
 import com.cloudera.csd.validation.references.DescriptorPath.BeanDescriptorNode;
 import com.cloudera.csd.validation.references.DescriptorPath.DescriptorNode;
+import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
 
 import java.io.Serializable;
@@ -195,7 +196,7 @@ public class ReferenceConstraintViolation<T> implements ConstraintViolation<T>, 
 
   @Override
   public String toString() {
-    return Objects.toStringHelper(this)
+    return MoreObjects.toStringHelper(this)
                   .omitNullValues()
                   .add("interpolatedMessage", interpolatedMessage)
                   .add("rootBean", rootBean)

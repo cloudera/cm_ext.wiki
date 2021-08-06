@@ -112,6 +112,11 @@ public class ReferenceValidatorIntegrationTests {
     runTest("service_peerGeneratorAndPlacementRule.sdl", 0);
   }
 
+  @Test
+  public void testDatabase() {
+    runTest("service_database.sdl", 0);
+  }
+
   private void runTest(String filename, int errorsExpected) {
     ServiceDescriptor descriptor = SdlTestUtils.getReferenceValidatorSdl(filename);
 

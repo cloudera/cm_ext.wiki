@@ -27,7 +27,9 @@ import com.cloudera.csd.validation.references.annotations.Referenced;
 @Referenced(type = ReferenceType.PARAMETER, as = {
     ClusterInfoExtension.CLUSTER_CDH_VERSION_VAR,
     ClusterInfoExtension.CLUSTER_NAME_VAR,
-    ClusterInfoExtension.CLUSTER_DISPLAY_NAME_VAR
+    ClusterInfoExtension.CLUSTER_DISPLAY_NAME_VAR,
+    ClusterInfoExtension.SAFE_CLUSTER_NAME_VAR,
+    ClusterInfoExtension.KEYSTORE_TYPE
 })
 @InterfaceStability.Unstable
 public interface ClusterInfoExtension extends DependencyExtension {
@@ -35,4 +37,14 @@ public interface ClusterInfoExtension extends DependencyExtension {
   String CLUSTER_CDH_VERSION_VAR = "cluster_cdh_version";
   String CLUSTER_NAME_VAR = "cluster_name";
   String CLUSTER_DISPLAY_NAME_VAR = "cluster_display_name";
+
+  /**
+   * Same as cluster_name but the string is sanitized to remove any special chars,
+   * replacing with underscore. The valid chars are alphanumeric, and underscores.
+   * Useful when compliance with stricter naming rules is required.
+   */
+  String SAFE_CLUSTER_NAME_VAR = "safe_cluster_name";
+
+  String CDP_ENV = "cdp_environment";
+  String KEYSTORE_TYPE = "keystore_type";
 }
